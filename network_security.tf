@@ -130,21 +130,21 @@ resource "aws_security_group_rule" "private_http_egress_all" {
 }
 
 resource "aws_network_interface_sg_attachment" "attach_public_ssh" {
-  network_interface_id = data.aws_instance.public.primary_network_interface_id
+  network_interface_id = data.aws_instance.public.instance_id
   security_group_id    = aws_security_group.ssh.id
 }
 
 resource "aws_network_interface_sg_attachment" "attach_public_http" {
-  network_interface_id = data.aws_instance.public.primary_network_interface_id
+  network_interface_id = data.aws_instance.public.instance_id
   security_group_id    = aws_security_group.public_http.id
 }
 
 resource "aws_network_interface_sg_attachment" "attach_private_ssh" {
-  network_interface_id = data.aws_instance.private.primary_network_interface_id
+  network_interface_id = data.aws_instance.private.instance_id
   security_group_id    = aws_security_group.ssh.id
 }
 
 resource "aws_network_interface_sg_attachment" "attach_private_privatehttp" {
-  network_interface_id = data.aws_instance.private.primary_network_interface_id
+  network_interface_id = data.aws_instance.private.instance_id
   security_group_id    = aws_security_group.private_http.id
 }
